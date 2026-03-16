@@ -1,0 +1,22 @@
+[phases.build]
+cmds = ["mvn clean package -DskipTests"]
+
+[start]
+cmd = "java -jar target/*.jar"
+```
+
+5. Click **Commit new file**
+
+Railway will automatically redeploy — watch the build logs and it should go green this time.
+
+---
+
+### While that's building, also do this
+
+Go to your Railway backend service → **Settings** → scroll to **Build** section → make sure the build command is set to:
+```
+mvn clean package -DskipTests
+```
+And start command is:
+```
+java -jar target/*.jar
